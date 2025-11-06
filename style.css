@@ -1,0 +1,276 @@
+/* 1. Variabel CSS (PENTING) */
+:root {
+    /* Tema "Light" (Default) */
+    --bg-color: #f0f2f5;
+    --bg-gradient: radial-gradient(at 0% 0%, #dbe8ff 0px, transparent 50%),
+                   radial-gradient(at 95% 10% , #d8fff3 0px, transparent 50%);
+    --text-color: #2c3e50;
+    --text-light: #555;
+    --card-bg: rgba(255, 255, 255, 0.7);
+    --border-color: rgba(0, 0, 0, 0.1);
+    --primary-color: #007aff;
+    --blur: 15px;
+}
+body[data-theme="dark"] {
+    --bg-color: #1c1c1e;
+    --bg-gradient: radial-gradient(at 0% 0%, #3a3a5e 0px, transparent 50%),
+                   radial-gradient(at 95% 15% , #30544a 0px, transparent 50%);
+    --text-color: #f2f2f7;
+    --text-light: #9e9e9e;
+    --card-bg: rgba(44, 44, 46, 0.7);
+    --border-color: rgba(255, 255, 255, 0.2);
+    --primary-color: #0a84ff;
+}
+body[data-theme="ocean"] {
+    --bg-color: #005f73;
+    --bg-gradient: radial-gradient(at 0% 100%, #00b4d8 0px, transparent 50%),
+                   radial-gradient(at 95% 15% , #90e0ef 0px, transparent 50%);
+    --text-color: #f1faee;
+    --text-light: #ade8f4;
+    --card-bg: rgba(144, 224, 239, 0.5);
+    --border-color: rgba(255, 255, 255, 0.3);
+    --primary-color: #00b4d8;
+}
+body[data-theme="forest"] {
+    --bg-color: #283618;
+    --bg-gradient: radial-gradient(at 0% 0%, #386641 0px, transparent 50%),
+                   radial-gradient(at 95% 10% , #6a994e 0px, transparent 50%);
+    --text-color: #fefae0;
+    --text-light: #a3b18a;
+    --card-bg: rgba(96, 108, 56, 0.7);
+    --border-color: rgba(255, 255, 255, 0.2);
+    --primary-color: #a3b18a;
+}
+body[data-theme="synthwave"] {
+    --bg-color: #1a0033;
+    --bg-gradient: radial-gradient(at 0% 100%, #f0008f 0px, transparent 50%),
+                   radial-gradient(at 95% 15% , #00c9e4 0px, transparent 50%);
+    --text-color: #e4f0ff;
+    --text-light: #9a4c95;
+    --card-bg: rgba(42, 0, 69, 0.7);
+    --border-color: rgba(240, 0, 143, 0.5);
+    --primary-color: #00c9e4;
+}
+
+/* 2. Style Dasar & Background Animasi */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    
+    /* Animasi Blob */
+    background-image: var(--bg-gradient);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: 300% 300%;
+    animation: moveBlobs 25s linear infinite alternate;
+    
+    /* Transisi Halus untuk SEMUA perubahan */
+    transition: background-color 0.5s ease, color 0.5s ease, background-image 1s ease;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+@keyframes moveBlobs {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 3. Tombol Toggle Tema */
+.theme-toggle-btn {
+    position: fixed; top: 20px; right: 20px;
+    width: 45px; height: 45px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(var(--blur));
+    -webkit-backdrop-filter: blur(var(--blur));
+    border-radius: 12px;
+    color: var(--text-color);
+    cursor: pointer;
+    z-index: 1001;
+    transition: all 0.5s ease;
+    font-size: 18px;
+}
+.theme-toggle-btn:hover { background-color: var(--border-color); }
+
+/* 4. Modal Pilihan Tema */
+.theme-picker-modal {
+    position: fixed;
+    top: 75px; /* Tepat di bawah tombol */
+    right: 20px;
+    width: 200px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(var(--blur));
+    border-radius: 15px;
+    padding: 15px;
+    z-index: 1000;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    
+    /* Sembunyikan by default, animasi muncul */
+    opacity: 0;
+    transform: translateY(-10px);
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.theme-picker-modal.active {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+}
+.theme-picker-modal h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    text-align: center;
+}
+.theme-swatches {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+.theme-swatch {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 3px solid var(--card-bg);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.theme-swatch:hover {
+    transform: scale(1.1);
+}
+.theme-swatch.active {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px var(--primary-color);
+}
+
+/* Overlay untuk menutup modal */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 999;
+    display: none; /* Sembunyi by default */
+}
+.modal-overlay.active {
+    display: block;
+}
+
+
+/* 5. Konten Demo */
+.container {
+    max-width: 600px;
+    text-align: center;
+}
+header h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 10px; }
+header p { font-size: 1.1rem; color: var(--text-light); transition: color 0.5s ease; }
+header i { color: var(--primary-color); transition: color 0.5s ease; }
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(var(--blur));
+    -webkit-backdrop-filter: blur(var(--blur));
+    border-radius: 20px;
+    padding: 35px;
+    transition: all 0.5s ease;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    margin-top: 30px;
+}
+.card h2 { font-size: 1.8rem; margin-bottom: 15px; }
+.card p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-light);
+    transition: color 0.5s ease;
+}
+.cta-button {
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: background-color 0.5s ease, transform 0.2s ease;
+}
+.cta-button:hover { transform: translateY(-2px); }
+
+/* Responsif */
+@media (max-width: 480px) {
+    .container { padding: 10px; }
+    .card { padding: 25px; }
+    header h1 { font-size: 1.8rem; }
+}
+
+.card h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.poll-container {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.poll-option {
+    padding: 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.poll-option:hover {
+    background-color: var(--border-color);
+}
+
+/* Style untuk opsi yang dipilih */
+.poll-option.selected {
+    border-color: var(--primary-color);
+    background-color: var(--card-bg);
+    box-shadow: 0 0 10px var(--primary-color);
+}
+.poll-option.selected .progress-fill {
+    background-color: var(--primary-color);
+}
+.poll-option.selected .percentage {
+    color: var(--text-color);
+}
+
+.poll-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+.percentage {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    font-weight: 500;
+}
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background-color: var(--border-color);
+    border-radius: 5px;
+    overflow: hidden;
+    transition: background-color 0.5s ease;
+}
+.progress-fill {
+    height: 100%;
+    /* Warna diatur oleh .selected atau default */
+    background-color: var(--text-light);
+    border-radius: 5px;
+    transition: width 0.5s ease, background-color 0.5s ease;
+}
